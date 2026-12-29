@@ -84,6 +84,17 @@ class Post extends \Magefan\Blog\App\Action\Action
             return $this->_forwardNoroute();
         }
 
+        $commentsType = $this->getConfigValue('mfblog/post_view/comments/type');
+
+        if (\Magefan\Blog\Model\Config\Source\CommetType::MAGEFAN !== $commentsType) {
+            $this->getResponse()->setBody(json_encode([
+                'success' => false,
+                'message' => __('Comments are disabled.'),
+                ]));
+
+            return;
+        }
+
         $comment = $this->commentFactory->create();
         $comment->setData($request->getPostValue());
 
